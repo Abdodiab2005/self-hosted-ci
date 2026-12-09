@@ -413,7 +413,12 @@ async function getWorkerPowerState(serverId) {
     return normalizePowerState(server.state || server.state_detail);
   } catch (error) {
     const output = `${error.stdout || ""}\n${error.stderr || ""}`;
-    if (output.includes("not found") || output.includes("404")) return "missing";
+    if (
+      output.includes("not found") ||
+      output.includes("404") ||
+      output.includes("cannot find resource")
+    )
+      return "missing";
     throw error;
   }
 }
